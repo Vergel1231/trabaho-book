@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="fil">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#136f63">
+  <title>Trabaho Book</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Offline job book</p>
+        <h1>Trabaho Book</h1>
+      </div>
+      <button class="icon-button" id="installBtn" hidden title="Install">+</button>
+    </header>
+
+    <main>
+      <section id="homeView" class="view active" aria-labelledby="homeTitle">
+        <div class="worker-strip">
+          <div>
+            <p class="label">Technician</p>
+            <h2 id="workerNameDisplay">Mang Juan</h2>
+            <p id="workerAreaDisplay">Lugar / serbisyo mo</p>
+          </div>
+          <button class="secondary" data-open="profileView">Ayusin</button>
+        </div>
+
+        <div class="quick-grid" aria-labelledby="homeTitle">
+          <button class="quick-action primary-action" id="newJobBtn">
+            <span>+</span>
+            <strong>Bagong Trabaho</strong>
+          </button>
+          <button class="quick-action" data-filter="today">
+            <span id="todayCount">0</span>
+            <strong>Trabaho Ngayon</strong>
+          </button>
+          <button class="quick-action" data-filter="tomorrow">
+            <span id="tomorrowCount">0</span>
+            <strong>Bukas</strong>
+          </button>
+          <button class="quick-action warning" data-filter="unpaid">
+            <span id="unpaidCount">0</span>
+            <strong>May Utang</strong>
+          </button>
+        </div>
+
+        <div class="section-heading">
+          <h2 id="homeTitle">Listahan</h2>
+          <button class="text-button" data-filter="all">Lahat</button>
+        </div>
+        <div class="search-row">
+          <input id="searchInput" type="search" placeholder="Hanapin: pangalan, address, serbisyo">
+        </div>
+        <div id="jobList" class="job-list" aria-live="polite"></div>
+      </section>
+
+      <section id="jobView" class="view" aria-labelledby="jobFormTitle">
+        <div class="section-heading">
+          <h2 id="jobFormTitle">Bagong Trabaho</h2>
+          <button class="text-button" data-open="homeView">Balik</button>
+        </div>
+
+        <form id="jobForm" class="form-panel">
+          <input type="hidden" id="jobId">
+          <label>Pangalan ng customer
+            <input id="customerName" required autocomplete="name" placeholder="Hal. Aling Nena">
+          </label>
+          <label>Cellphone
+            <input id="customerPhone" inputmode="tel" placeholder="09xx xxx xxxx">
+          </label>
+          <label>Address / landmark
+            <textarea id="address" rows="2" required placeholder="Barangay, kanto, kulay ng gate"></textarea>
+          </label>
+          <div class="two-col">
+            <label>Serbisyo
+              <select id="serviceType">
+                <option>Plumbing</option>
+                <option>Electrical</option>
+                <option>Welding</option>
+                <option>Appliance repair</option>
+                <option>Aircon</option>
+                <option>Iba pa</option>
+              </select>
+            </label>
+            <label>Status
+              <select id="status">
+                <option value="pending">Hindi pa confirmed</option>
+                <option value="confirmed">Confirmed</option>
+                <option value="done">Tapos na</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+            </label>
+          </div>
+          <div class="two-col">
+            <label>Petsa
+              <input id="jobDate" type="date" required>
+            </label>
+            <label>Oras
+              <input id="jobTime" type="time">
+            </label>
+          </div>
+          <div class="two-col">
+            <label>Presyo
+              <input id="price" type="number" min="0" step="1" inputmode="numeric" placeholder="0">
+            </label>
+            <label>Bayad na
+              <input id="paid" type="number" min="0" step="1" inputmode="numeric" placeholder="0">
+            </label>
+          </div>
+          <label>Notes
+            <textarea id="notes" rows="3" placeholder="Sira, parts, usapan, paalala"></textarea>
+          </label>
+          <div class="form-actions">
+            <button type="submit" class="primary">I-save</button>
+            <button type="button" class="secondary" id="clearFormBtn">Linisin</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="detailView" class="view" aria-labelledby="detailTitle">
+        <div class="section-heading">
+          <h2 id="detailTitle">Detalye</h2>
+          <button class="text-button" data-open="homeView">Balik</button>
+        </div>
+        <article id="jobDetail" class="detail-panel"></article>
+      </section>
+
+      <section id="profileView" class="view" aria-labelledby="profileTitle">
+        <div class="section-heading">
+          <h2 id="profileTitle">Profile Ko</h2>
+          <button class="text-button" data-open="homeView">Balik</button>
+        </div>
+        <form id="profileForm" class="form-panel">
+          <label>Pangalan / negosyo
+            <input id="workerName" required placeholder="Hal. Jun Repair Service">
+          </label>
+          <label>Cellphone
+            <input id="workerPhone" inputmode="tel" placeholder="09xx xxx xxxx">
+          </label>
+          <label>Serbisyo
+            <input id="workerServices" placeholder="Ref, washing machine, electrical">
+          </label>
+          <label>Lugar na siniserbisyuhan
+            <input id="workerArea" placeholder="Tarlac City, Capas, Concepcion">
+          </label>
+          <label>Maikling pakilala
+            <textarea id="workerBio" rows="3" placeholder="10 taon na experience. Home service."></textarea>
+          </label>
+          <div class="form-actions">
+            <button type="submit" class="primary">I-save Profile</button>
+            <button type="button" class="secondary" id="shareProfileBtn">I-share</button>
+          </div>
+        </form>
+        <div class="profile-card" id="profileCard"></div>
+        <div class="maintenance-panel">
+          <button type="button" class="secondary" id="updateAppBtn">I-update App</button>
+          <p>Gamitin kapag may bagong version o may ayaw gumana.</p>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Main">
+      <button data-open="homeView" class="active">Trabaho</button>
+      <button id="navAddBtn">Bago</button>
+      <button data-filter="unpaid">Utang</button>
+      <button data-open="profileView">Profile</button>
+    </nav>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js?v=2"></script>
+</body>
+</html>
